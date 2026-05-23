@@ -1,0 +1,25 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: usercrud
+  datasource:
+    url: jdbc:postgresql://${DB_HOST_PORT:localhost:5432}/user
+    username: ${DB_USER_NAME:myUser}
+    password: ${DB_USER_PASSWORD:myPassword}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: ${SHOW_SQL:false}
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
