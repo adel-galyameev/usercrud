@@ -11,6 +11,7 @@ import ru.galyameev.usercrud.service.UserService;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 @RequiredArgsConstructor
@@ -21,11 +22,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserRs> getAllUsers() {
+        if (ThreadLocalRandom.current().nextDouble() < 0.3) {
+            throw new RuntimeException("Random 500 error");
+        }
         return userConvertor.convert(userRepository.findAll());
     }
 
     @Override
     public UserRs getUser(UUID userId) {
+        if (ThreadLocalRandom.current().nextDouble() < 0.3) {
+            throw new RuntimeException("Random 500 error");
+        }
         return userConvertor.convert(userRepository.getById(userId));
     }
 
